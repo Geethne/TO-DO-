@@ -1,0 +1,145 @@
+/* VARIABLES */
+@primary: #4a90e2;
+@light: #f4f7fb;
+@dark-bg: #1e1e1e;
+@dark-card: #2b2b2b;
+@dark-text: #e6e6e6;
+
+/* GENERAL STYLES */
+body {
+    background: @light;
+    font-family: Arial;
+    margin: 0;
+    padding: 0;
+    transition: 0.4s;
+
+    &.dark {
+        background: @dark-bg;
+        color: @dark-text;
+    }
+}
+
+/* TOP BAR */
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 30px;
+
+    h2 {
+        margin: 0;
+        font-size: 24px;
+        color: @primary;
+    }
+
+    .theme-toggle {
+        font-size: 22px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        transition: 0.3s;
+
+        &:hover {
+            transform: scale(1.2);
+        }
+    }
+}
+
+/* CONTAINER */
+.container {
+    width: 400px;
+    background: white;
+    padding: 25px;
+    margin: 20px auto;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    animation: fadeIn 0.6s;
+
+    body.dark & {
+        background: @dark-card;
+        color: @dark-text;
+        box-shadow: 0 4px 20px rgba(255,255,255,0.05);
+    }
+
+    .counter {
+        font-weight: bold;
+        margin-bottom: 15px;
+    }
+
+    .input-area {
+        display: flex;
+        gap: 10px;
+
+        input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid @primary;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        button {
+            background: @primary;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+    }
+
+    ul {
+        margin-top: 20px;
+        padding: 0;
+
+        li {
+            list-style: none;
+            padding: 12px;
+            background: @light;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: 0.4s;
+            opacity: 1;
+
+            /* Dark mode for tasks */
+            body.dark & {
+                background: darken(@dark-card, 5%);
+            }
+
+            /* DELETE ANIMATION */
+            &.delete {
+                opacity: 0;
+                transform: translateX(-25px);
+            }
+
+            &.done {
+                text-decoration: line-through;
+                color: #888;
+            }
+
+            .actions {
+                display: flex;
+                gap: 8px;
+
+                button {
+                    border: none;
+                    cursor: pointer;
+                    padding: 6px 10px;
+                    border-radius: 6px;
+                    color: white;
+
+                    &.done-btn { background: #2ecc71; }
+                    &.delete-btn { background: #e74c3c; }
+                }
+            }
+        }
+    }
+}
+
+/* FADE IN ANIMATION */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}

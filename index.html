@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced To-Do List</title>
+
+    <link rel="stylesheet/less" type="text/css" href="styles.less" />
+    <script src="https://cdn.jsdelivr.net/npm/less"></script>
+</head>
+
+<body>
+
+    <div class="top-bar">
+        <h2>📋 My Tasks</h2>
+
+        <!-- Dark Mode Toggle -->
+        <button class="theme-toggle" onclick="toggleTheme()">🌙</button>
+    </div>
+
+    <div class="container">
+
+        <!-- Task Counter -->
+        <p class="counter">Total Tasks: <span id="taskCount">0</span></p>
+
+        <div class="input-area">
+            <input id="taskInput" type="text" placeholder="Add a new task..." />
+            <button onclick="addTask()">Add</button>
+        </div>
+
+        <ul id="taskList"></ul>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
